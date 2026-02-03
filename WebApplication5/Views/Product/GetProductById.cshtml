@@ -1,0 +1,66 @@
+﻿@model Product
+<style>
+    body{
+        background: #f4f6f8;
+        font-family: 'Segoe UI', sans-serif;
+
+    }
+    .find-form {
+        margin-top:100px;
+        max-width: 400px;
+        margin: 30px auto;
+        padding: 25px;
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        text-align: center;
+    }
+
+    .find-form input {
+        width: 70%;
+        padding: 10px 12px;
+        margin-bottom: 15px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 16px;
+    }
+
+    .find-form button {
+        padding: 10px 20px;
+        border-radius: 8px;
+        border: none;
+        background: #dc3545;
+        color: #fff;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .find-form button:hover {
+        background: #b02a37;
+        transform: translateY(-2px);
+    }
+</style>
+
+<form asp-controller="Product" asp-action="GetProductById" method="post" class="find-form">
+    <input type="number" name="id" placeholder="Enter Product ID" required />
+    <br />
+    <button type="submit">Find</button>
+</form>
+@if (Model != null)
+{
+    <div style="text-align:center; margin-top:20px;">
+        <h2>Product Details</h2>
+        <p><strong>ID:</strong> @Model.Id</p>
+        <p><strong>Name:</strong> @Model.Name</p>
+        <p><strong>Price:</strong> $@Model.Price</p>
+        <p><strong>Category:</strong> @Model.Category.Name</p>
+    </div>
+}
+else if(Context.Request.Method == "POST")
+{    
+    <div style="text-align:center; margin-top:20px;">
+        <h2>Category not found for this id</h2>
+    </div>
+
+}

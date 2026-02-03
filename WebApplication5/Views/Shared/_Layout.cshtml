@@ -20,10 +20,10 @@
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1">
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Product" asp-action="GetAllProducts">Products</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Category" asp-action="GetAllCategory">Categories</a>
                         </li>
                     </ul>
                 </div>
@@ -47,3 +47,24 @@
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
+<style>
+    .navbar {
+    padding: 20px 30px;          
+}
+
+.navbar-brand {
+    font-size: 24px;             
+    font-weight: 600;
+}
+
+.nav-link {
+    font-size: 18px;            
+    margin-right: 15px;
+    color: black !important;
+}
+
+.nav-link:hover {
+    color: #38bdf8 !important; 
+}
+
+</style>

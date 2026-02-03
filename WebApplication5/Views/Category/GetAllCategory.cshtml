@@ -1,0 +1,79 @@
+﻿@model List<Category>
+<style>
+    body {
+        background: #f4f6f8;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .category-wrapper {
+        max-width: 1100px;
+        margin: 40px auto;
+    }
+
+    .title {
+        text-align: center;
+        font-size: 32px;
+        font-weight: 600;
+        margin-bottom: 40px;
+    }
+
+    .categories {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 25px;
+    }
+
+    .category-card {
+        background: #fff;
+        border-radius: 16px;
+        padding: 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+    .category-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 20px 35px rgba(0,0,0,0.12);
+    }
+
+    .category-name {
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+
+    .empty-box {
+        background: #fff3cd;
+        padding: 30px;
+        border-radius: 12px;
+        text-align: center;
+        font-size: 18px;
+    }
+</style>
+
+<div class="category-wrapper">
+    <div class="title">Categories</div>
+
+    @if (!Model.Any())
+    {
+        <div class="empty-box">
+            No category found
+        </div>
+    }
+    else
+    {
+        <div class="categories">
+            @foreach (var category in Model)
+            {
+                <div class="category-card">
+                     <div class="category-id">id  - @category.Id</div>
+
+                    <div class="category-name">@category.Name</div>
+                    <a class="btn btn-warning" asp-route-id="@category.Id"  asp-action="EditCategory">Edit</a>
+                    <a class="btn btn-warning" asp-route-id="@category.Id"  asp-action="DeleteCategory">delete</a>
+                </div>
+            }
+        </div>
+    }
+</div>

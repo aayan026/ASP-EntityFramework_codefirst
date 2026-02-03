@@ -1,0 +1,92 @@
+﻿@* @model Order
+@{
+    var allProducts = ViewBag.Products;
+}
+<div class="add-order-container">
+    <h1>Add Order</h1>
+<form asp-controller="Order" asp-action="AddOrder" method="post" class="card-body">
+    <div asp-validation-summary="All"></div>
+
+    <div class="form-group">
+        <label asp-for="OrderDate">Order date</label>
+        <input type="text" class="form-control" asp-for="OrderDate" placeholder="Enter Name">
+        <span asp-validation-for="OrderDate"></span>
+    </div>
+    <div class="form-group">
+    <select asp-for="Products"  multiple>
+        @foreach (var product in allProducts)
+        {
+            <option value="@product.Id">
+                @product.Name
+            </option>
+        }
+    </select> 
+
+    </div>
+    <div class="card-footer">
+        <button type="submit" class="btn btn-primary">Submit</button>
+    </div>
+</form>
+</div>
+
+
+<style>
+    .add-order-container {
+    min-height: 70vh;
+    justify-content: center;
+    align-items: center;
+}
+h1 {
+        text-align: center;
+        margin-top:50px;
+        margin-bottom: 50px;
+        font-weight: 600;
+}
+
+.add-order-container form {
+    width: 100%;
+    margin:0 auto;
+    max-width: 700px;
+    background: #fff;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+.add-order-container label {
+    font-weight: 600;
+    font-size:19px;
+    margin-bottom: 13px;
+    display: block;
+}
+
+.add-order-container input {
+    height: 50px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    transition: 0.3s;
+}
+
+.add-order-container input:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.2rem rgba(13,110,253,.25);
+}
+
+.card-footer {
+    background: transparent;
+    border: none;
+    padding-top: 20px;
+    text-align: right;
+}
+
+.card-footer button {
+    padding: 10px 30px;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.card-footer button:hover {
+    transform: translateY(-2px);
+}
+</style> *@

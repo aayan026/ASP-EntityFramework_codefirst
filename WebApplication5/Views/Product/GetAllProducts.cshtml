@@ -1,0 +1,99 @@
+﻿@model List<Product>
+<style>
+    body {
+        background: #f4f6f8;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .product-wrapper {
+        max-width: 1100px;
+        margin: 40px auto;
+    }
+
+    .title {
+        text-align: center;
+        font-size: 32px;
+        font-weight: 600;
+        margin-bottom: 40px;
+    }
+
+    .products {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 25px;
+    }
+
+    .product-card {
+        background: #fff;
+        border-radius: 16px;
+        padding: 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+    .product-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 20px 35px rgba(0,0,0,0.12);
+    }
+
+    .product-name {
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .product-desc {
+        font-size: 14px;
+        color: #666;
+        margin-bottom: 16px;
+        line-height: 1.5;
+    }
+
+    .product-price {
+        font-size: 18px;
+        font-weight: bold;
+        color: #2e7d32;
+    }
+
+    .empty-box {
+        background: #fff3cd;
+        padding: 30px;
+        border-radius: 12px;
+        text-align: center;
+        font-size: 18px;
+    }
+</style>
+
+<div class="product-wrapper">
+    <div class="title">Products</div>
+
+    @if (!Model.Any())
+    {
+        <div class="empty-box">
+            No products found
+        </div>
+    }
+    else
+    {
+        <div class="products">
+            @foreach (var product in Model)
+            {
+                <div class="product-card">
+                     <div class="product-id">id  - @product.Id</div>
+                    <div class="product-name">@product.Name</div>
+
+                    <div class="product-price">
+                        $@product.Price
+                    </div>
+                    <div class="product-category">
+                        category: @product.Category?.Name
+                    </div> 
+                    <a class="btn btn-warning" asp-route-id="@product.Id"  asp-action="EditProduct">Edit</a>
+                    <a class="btn btn-warning" asp-route-id="@product.Id"  asp-action="DeleteProduct">Delete</a>
+                    
+
+                </div> 
+            }
+        </div>
+    }
+</div>

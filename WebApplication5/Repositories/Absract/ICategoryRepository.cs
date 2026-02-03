@@ -1,6 +1,8 @@
-﻿namespace WebApplication5.Repositories.Absract
+﻿using WebApplication5.Entities;
+
+namespace WebApplication5.Repositories.Absract
 {
-    public interface ICategoryRepository
+    public interface ICategoryRepository : IRepository<Category>
     {
     }
 }

@@ -1,0 +1,101 @@
+﻿@model Product
+
+<div class="edit-Product-container">
+    <h1>Edit Product</h1>
+    @{
+        var categories = ViewBag.Categories;
+    }
+<form asp-controller="Product" asp-action="EditProduct" method="post" class="card-body">
+    
+    <div class="form-group">
+        <input type="hidden" asp-for="Id" placeholder="Enter Product Id"/>
+
+        <label asp-for="Name">Name</label>
+        <input type="text" class="form-control" asp-for="Name" placeholder="Enter Name">
+        <span asp-validation-for="Name"></span>
+
+        <label asp-for="Price"></label>
+<input type="number" step="0.01" asp-for="Price" class="form-control" />
+        <span asp-validation-for="Price"></span>
+<label asp-for="CategoryId">Category</label>
+<select asp-for="CategoryId" class="form-control">
+    @foreach (var category in categories)
+    {
+        <option value="@category.Id">@category.Name</option>
+    }
+</select>
+<span asp-validation-for="CategoryId"></span>
+
+    </div>
+    <div class="card-footer">
+        <button type="submit" class="btn btn-primary">Submit</button>
+    </div>
+</form>
+</div>
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger text-center">
+        @ViewBag.Error
+    </div>
+}
+<style>
+.edit-Product-container {
+    height:70vh;
+    justify-content: center;
+    align-items: center;
+}
+ h1 {
+     text-align: center;
+             margin-top:50px;
+        margin-bottom: 50px;
+     font-weight: 600;
+}
+
+.edit-Product-container form {
+    width: 100%;
+    margin:0 auto;
+    max-width: 700px;
+    background: #fff;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+.edit-Product-container label {
+    font-weight: 600;
+    font-size:19px;
+    margin-bottom: 13px;
+    display: block;
+}
+
+
+.edit-Product-container input {
+    height: 50px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    transition: 0.3s;
+}
+
+.edit-Product-container input:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.2rem rgba(13,110,253,.25);
+}
+
+.card-footer {
+    background: transparent;
+    border: none;
+    padding-top: 20px;
+    text-align: right;
+}
+
+.card-footer button {
+    padding: 10px 30px;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.card-footer button:hover {
+    transform: translateY(-2px);
+}
+</style>
