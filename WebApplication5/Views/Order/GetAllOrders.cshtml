@@ -1,0 +1,80 @@
+﻿@model List<Order>
+<style>
+    body {
+        background: #f4f6f8;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .order-wrapper {
+        max-width: 1100px;
+        margin: 40px auto;
+    }
+
+    .title {
+        text-align: center;
+        font-size: 32px;
+        font-weight: 600;
+        margin-bottom: 40px;
+    }
+
+    .orders {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 25px;
+    }
+
+    .order-card {
+        background: #fff;
+        border-radius: 16px;
+        padding: 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+    .order-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 20px 35px rgba(0,0,0,0.12);
+    }
+
+    .order-date {
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+
+    .empty-box {
+        background: #fff3cd;
+        padding: 30px;
+        border-radius: 12px;
+        text-align: center;
+        font-size: 18px;
+    }
+</style>
+
+<div class="order-wrapper">
+    <div class="title">Orders</div>
+
+    @if (!Model.Any())
+    {
+        <div class="empty-box">
+            No order found
+        </div>
+    }
+    else
+    {
+        <div class="orders">
+            @foreach (var order in Model)
+            {
+                <div class="order-card">
+                     <div class="order-id">id  - @order.Id</div>
+
+                    <div class="order-date">@order.OrderDate</div>
+
+                    <a class="btn btn-warning" asp-route-id="@order.Id"  asp-action="EditOrder">Edit</a>
+                    <a class="btn btn-warning" asp-route-id="@order.Id"  asp-action="DeleteOrder">delete</a>
+                </div>
+            }
+        </div>
+    }
+</div>
